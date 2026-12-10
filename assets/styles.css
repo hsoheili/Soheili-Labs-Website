@@ -132,3 +132,22 @@ picture{display:contents}
    space before they load). Without height:auto the height attribute wins over
    the aspect ratio and a hero banner is stretched to 800px tall. */
 .hero-art img{height:auto}
+
+/* Skip link: off-screen until a keyboard user tabs to it, then above the
+   sticky header so it is not drawn underneath it. */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:100;background:#061a3a;color:#fff;padding:12px 18px;border-radius:10px;font-weight:750;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.skip-link:focus{top:12px;outline:3px solid #64b1ff;outline-offset:2px}
+main:focus{outline:none}
+/* The sticky header is 74px tall; without a margin the Contact heading lands
+   underneath it when the footer link jumps here. */
+#contact{scroll-margin-top:90px}
+.contact-addresses{font-style:normal;display:grid;gap:12px;margin:22px 0 30px}
+.contact-addresses p{margin:0}
+.contact-addresses strong,.contact-products strong{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.contact-addresses a,.contact-products a{font-size:18px;font-weight:750;color:#086dd8;text-decoration:none;overflow-wrap:anywhere}
+.contact-addresses a:hover,.contact-products a:hover{text-decoration:underline}
+.contact-products{list-style:none;padding:0;margin:18px 0 28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-products li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--white)}
+.contact-products span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+html[data-time-theme="night"] .contact-addresses a,html[data-time-theme="night"] .contact-products a{color:#83c4ff}
+@media(max-width:640px){.contact-products{grid-template-columns:1fr}}

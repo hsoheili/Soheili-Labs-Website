@@ -36,3 +36,7 @@
 .pp-contact address{font-style:normal;color:#bdd0e6;line-height:1.8}
 .pp-contact address a,.pp-contact .pp-intro a{color:#cfe5ff;font-weight:700}
 @media(max-width:760px){.pp section{padding:48px 0}.pp-grid,.pp-split,.pp-shots{grid-template-columns:1fr;gap:18px}.pp-title{font-size:42px}.pp-lead{font-size:18px}.pp-panel,.pp-note{padding:24px}}
+/* security.html: each practice ends with the apps it covers, set apart from
+   the description so a reader can see the scope without parsing the prose. */
+.pp-panel p+p{margin-top:14px}.pp-panel .pp-applies{color:#7fc0ff;font-size:14px;line-height:1.5}.pp-panel .pp-applies a{color:#cfe5ff}
+#policies .pp-list span a,#policies .pp-intro a,#questionnaires .pp-intro a{color:#cfe5ff}

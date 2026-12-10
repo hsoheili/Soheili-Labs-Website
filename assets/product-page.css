@@ -16,7 +16,7 @@
 .pp-art img,.pp-art video{width:100%;height:auto;display:block}
 .pp-caption{margin:12px 0 0;font-size:13px;color:#93a8c2}
 .pp h2{font-size:clamp(30px,4vw,46px);color:#fff;line-height:1.15;margin:16px 0}
-.pp-intro{color:#bdd0e6;max-width:720px;line-height:1.7}
+.pp-intro{color:#bdd0e6;max-width:720px;line-height:1.7}.pp .pp-h2-gap{margin-top:56px}
 .pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
 .pp-panel{border:1px solid #213656;background:#0b1a30;border-radius:14px;padding:28px}
 .pp-panel .number{color:#7fc0ff;font-size:13px;letter-spacing:.12em}

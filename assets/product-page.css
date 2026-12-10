@@ -1,0 +1,38 @@
+/* Product pages (agencyos.html, recruithelper.html, soheili-labs-ai.html).
+   Same layout as rpg-mastertool.html, in the brand's navy and blue instead of
+   RPG MasterTool's gold. The pages are dark in both the day and night themes,
+   like the RPG page, so day-night-theme.css has nothing to override here. */
+.pp{background:#061226;color:#eaf1fb}.pp section{padding:76px 0}.pp .wrap{max-width:1160px}
+.pp-hero{background:radial-gradient(ellipse at 85% 10%,#0b4fa8 0,transparent 52%),linear-gradient(150deg,#0b2347,#061226)}
+.pp-kicker{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:#7fc0ff;font-weight:700}
+.pp-title{font-size:clamp(40px,6.4vw,78px);line-height:1.06;letter-spacing:-.045em;max-width:880px;margin:22px 0;color:#fff}
+.pp-lead{font-size:20px;line-height:1.65;color:#bdd0e6;max-width:700px}
+.pp-badge{display:inline-block;border:1px solid #3d7fd0;border-radius:30px;color:#cfe5ff;padding:8px 16px;font-size:13px;margin-bottom:20px}
+.pp-actions{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0}
+.pp-actions a{padding:14px 22px;border-radius:8px;background:#0878ff;color:#fff;font-weight:700;text-decoration:none}
+.pp-actions a.secondary{background:transparent;border:1px solid #4f6684;color:#eaf1fb}
+.pp-actions a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.pp-art{margin-top:42px;border:1px solid #2f4462;border-radius:18px;overflow:hidden;box-shadow:0 25px 75px #0006;background:#0b1a30}
+.pp-art img,.pp-art video{width:100%;height:auto;display:block}
+.pp-caption{margin:12px 0 0;font-size:13px;color:#93a8c2}
+.pp h2{font-size:clamp(30px,4vw,46px);color:#fff;line-height:1.15;margin:16px 0}
+.pp-intro{color:#bdd0e6;max-width:720px;line-height:1.7}.pp .pp-h2-gap{margin-top:56px}
+.pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.pp-panel{border:1px solid #213656;background:#0b1a30;border-radius:14px;padding:28px}
+.pp-panel .number{color:#7fc0ff;font-size:13px;letter-spacing:.12em}
+.pp-panel h3{font-size:22px;color:#fff;margin:16px 0 10px}
+.pp-panel p{color:#bdd0e6;line-height:1.7;margin:0}
+.pp-alt{background:#081a33}
+.pp-split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
+.pp-list{padding:0;list-style:none;margin:0}.pp-list li{padding:22px 0;border-bottom:1px solid #213656}
+.pp-list strong{display:block;color:#cfe5ff;margin-bottom:8px}.pp-list strong a{color:inherit}.pp-list span{color:#bdd0e6;line-height:1.6}
+.pp-shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+.pp-shots figure{margin:0}.pp-shots .pp-art{margin-top:0}
+.pp-shots figcaption{margin-top:10px;font-size:14px;color:#93a8c2;line-height:1.5}
+.pp-note{border:1px solid #3d7fd066;background:#0878ff0d;border-radius:16px;padding:32px}
+.pp-note p{color:#bdd0e6;line-height:1.7}.pp-note a{color:#cfe5ff}
+.pp-note .pp-actions a{color:#fff}.pp-note .pp-actions a.secondary{color:#eaf1fb}
+.pp-price{font-size:clamp(26px,3vw,34px);color:#fff;font-weight:800;margin:8px 0 4px}
+.pp-contact address{font-style:normal;color:#bdd0e6;line-height:1.8}
+.pp-contact address a,.pp-contact .pp-intro a{color:#cfe5ff;font-weight:700}
+@media(max-width:760px){.pp section{padding:48px 0}.pp-grid,.pp-split,.pp-shots{grid-template-columns:1fr;gap:18px}.pp-title{font-size:42px}.pp-lead{font-size:18px}.pp-panel,.pp-note{padding:24px}}

@@ -1,8 +1,33 @@
-# Keep the Soheili Labs home URL clean
 RewriteEngine On
+
+# Send plain-HTTP visitors to HTTPS first, keeping the host they asked for
+# (www or bare) and the path. HSTS below only counts when it arrives over
+# HTTPS, so without this a first visit over http:// would never learn it.
+# /.well-known/ stays reachable over HTTP so cPanel AutoSSL can renew the
+# certificate. The X-Forwarded-Proto check stops a redirect loop if the site
+# is ever put behind a proxy that terminates TLS and talks HTTP to this host.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Keep the Soheili Labs home URL clean
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
 # The Live Interpreter page was retired; the product is LinguaFlow.
 # NE keeps the "#" from being escaped so the browser lands on its card.
 RewriteRule ^interpreter\.html$ /products.html#linguaflow [R=301,L,NE]
+
+# HSTS: browsers that have seen this over HTTPS use HTTPS only, for a year.
+# Deliberately no includeSubDomains and no preload: ai., rpg. and
+# recruithelper. are on another server and set their own policy, and preload
+# is hard to undo. .github/scripts/check-htaccess.py fails the deploy if
+# either is added or this line goes.
+# "always" puts it on redirects and error pages too. It is not conditioned on
+# HTTPS because the env var that would carry that differs between Apache and
+# LiteSpeed; browsers ignore the header over plain HTTP (RFC 6797 section
+# 8.1), and plain HTTP only ever gets the redirect above.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

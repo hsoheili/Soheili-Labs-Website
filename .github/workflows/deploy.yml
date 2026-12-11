@@ -59,6 +59,12 @@ jobs:
 
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
+      # .htaccess carries the HSTS header and the HTTPS redirect. A year-long
+      # HSTS policy cannot be recalled from browsers that have seen it, so a
+      # bad edit (includeSubDomains, preload) is stopped here, before upload.
+      - name: Check .htaccess security headers
+        run: python3 .github/scripts/check-htaccess.py .htaccess
+
       - name: Upload changed files
         uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
         with:

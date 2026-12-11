@@ -1,0 +1,40 @@
+# Security updates only.
+#
+# open-pull-requests-limit: 0 switches off routine version-update PRs.
+# It does not limit security updates, which GitHub caps separately at 10
+# open PRs. Each entry's group puts every security fix for that
+# ecosystem and directory into a single PR, so each one costs one CI run.
+#
+# Nothing here opens a PR until "Dependabot alerts" and "Dependabot
+# security updates" are switched on in Settings -> Advanced Security.
+# Security PRs are opened when an alert appears, not on the schedule below;
+# the schedule is required by the file format and only governs the
+# (disabled) version updates.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/services/clipkeep-fulfillment"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "04:17"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "04:17"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 0
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"

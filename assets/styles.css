@@ -36,7 +36,12 @@ footer{padding:44px 0 54px;border-top:1px solid var(--line);color:#6a7789;font-s
 .status.development{background:#fff3cd;color:#765b00;border:1px solid #ffe69c}
 .recruit-art{height:100%;width:100%;background:linear-gradient(135deg,#e8f4ff,#f7fbff);padding:22px;display:grid;grid-template-columns:1.35fr .75fr;gap:14px}.recruit-list,.recruit-side{background:#fff;border:1px solid #dbe8f5;border-radius:14px;padding:12px;box-shadow:0 12px 28px rgba(21,70,120,.08)}.candidate{height:38px;background:#f7faff;border-radius:9px;margin-bottom:8px;display:flex;align-items:center;padding:0 9px;gap:8px}.avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#7fb8ff,#246dd0)}.line{height:7px;border-radius:10px;background:#dfe9f5;flex:1}.recruit-side .big{font-size:32px;font-weight:850;margin:20px 0 4px}.recruit-side .tiny{font-size:11px;color:#6c7b90}.bars{height:52px;display:flex;align-items:end;gap:5px;margin-top:16px}.bars i{display:block;width:10px;background:#2c7be5;border-radius:3px 3px 0 0}
 .lingua-art img{object-position:center 42%}
-.rpg-art{background:#07111f}.rpg-art img{object-position:center 48%;transition:transform .35s ease}.rpg-card:hover .rpg-art img{transform:scale(1.025)}
+.rpg-art{background:#07111f}.rpg-art img{object-position:center 48%}/* Every product card answers the pointer the way the RPG MasterTool card did:
+   its picture eases up by 2.5%. One rule for all of them, so a new card gets
+   it without having to remember a class. */
+.product-image img{transition:transform .35s ease}
+.product-card:hover .product-image img,.product-card:focus-within .product-image img{transform:scale(1.025)}
+@media (prefers-reduced-motion:reduce){.product-image img{transition:none}.product-card:hover .product-image img,.product-card:focus-within .product-image img{transform:none}}
 @media(max-width:650px){.recruit-art{padding:14px}.rpg-art img{object-position:center 45%}}
 
 /* 2026-09-08 RPG MasterTool card polish */

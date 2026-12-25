@@ -63,6 +63,7 @@ footer{padding:44px 0 54px;border-top:1px solid var(--line);color:#6a7789;font-s
 .mobile-menu a[aria-current="page"]{color:var(--blue);background:#f2f7ff}
 .mobile-menu a:hover{background:#f4f8fd}
 .mobile-menu .mobile-clipkeep{margin-top:5px;background:var(--blue);color:#fff;text-align:center}
+.mobile-nav .mobile-menu .mobile-clipkeep:hover,.mobile-nav .mobile-menu .mobile-clipkeep:focus-visible{background:#f4f8fd;color:var(--blue)}
 @media(max-width:760px){
   nav{gap:14px}
   .navlinks{display:none!important}

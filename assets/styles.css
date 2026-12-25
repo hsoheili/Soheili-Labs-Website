@@ -61,9 +61,19 @@ footer{padding:44px 0 54px;border-top:1px solid var(--line);color:#6a7789;font-s
 .mobile-menu{position:absolute;right:0;top:50px;min-width:210px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 38px rgba(7,30,65,.16);z-index:100}
 .mobile-menu a{display:block;padding:11px 12px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
 .mobile-menu a[aria-current="page"]{color:var(--blue);background:#f2f7ff}
-.mobile-menu a:hover{background:#f4f8fd}
 .mobile-menu .mobile-clipkeep{margin-top:5px;background:var(--blue);color:#fff;text-align:center}
-.mobile-nav .mobile-menu .mobile-clipkeep:hover,.mobile-nav .mobile-menu .mobile-clipkeep:focus-visible{background:#f4f8fd;color:var(--blue)}
+/* Menu button states. Hover is limited to devices with a real pointer, so it
+   does not stay stuck on after a tap; :active gives touch its feedback. */
+.mobile-menu a{transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.mobile-menu a:focus-visible{background:#e3efff;color:#0a489f;outline:3px solid var(--blue2);outline-offset:1px}
+.mobile-menu .mobile-clipkeep:focus-visible{background:#0a55b8;color:#fff}
+@media(hover:hover){
+  .mobile-menu a:hover{background:#e3efff;color:#0a489f}
+  .mobile-menu .mobile-clipkeep:hover{background:#0a55b8;color:#fff;box-shadow:0 6px 16px rgba(8,120,255,.32)}
+}
+.mobile-nav .mobile-menu a:active{background:#c9e0ff;color:#0a489f;transform:scale(.98)}
+.mobile-nav .mobile-menu .mobile-clipkeep:active{background:var(--navy2);color:#fff;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.mobile-menu a{transition:none}.mobile-nav .mobile-menu a:active{transform:none}}
 @media(max-width:760px){
   nav{gap:14px}
   .navlinks{display:none!important}

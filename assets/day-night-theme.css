@@ -123,8 +123,15 @@ html[data-time-theme="night"] .hamburger::before,
 html[data-time-theme="night"] .hamburger::after { background:#edf5ff; }
 html[data-time-theme="night"] .mobile-menu { box-shadow:0 18px 42px rgba(0,0,0,.45); }
 html[data-time-theme="night"] .mobile-menu a { color:#e4edf9; }
-html[data-time-theme="night"] .mobile-menu a:hover,
 html[data-time-theme="night"] .mobile-menu a[aria-current="page"] { background:#10243b; }
+html[data-time-theme="night"] .mobile-menu a:focus-visible { background:#1b3a5e; color:#fff; }
+html[data-time-theme="night"] .mobile-menu .mobile-clipkeep:focus-visible { background:#0a55b8; }
+@media (hover:hover) {
+  html[data-time-theme="night"] .mobile-menu a:hover { background:#1b3a5e; color:#fff; }
+  html[data-time-theme="night"] .mobile-menu .mobile-clipkeep:hover { background:#0a55b8; }
+}
+html[data-time-theme="night"] .mobile-nav .mobile-menu a:active { background:#28527f; color:#fff; }
+html[data-time-theme="night"] .mobile-nav .mobile-menu .mobile-clipkeep:active { background:var(--navy2); }
 
 html[data-time-theme="night"] .privacy-panel {
   background:#071323;

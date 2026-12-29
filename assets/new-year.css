@@ -1,0 +1,27 @@
+/* New Year's strip, 26 Dec 2026 to 2 Jan 2027 (Central). assets/new-year.js
+   inserts it and stops inserting it after the window, so a page left
+   unedited goes back to normal by itself. Remove both files after 3 Jan. */
+.ny-strip{
+  --ny-night:#030b1a;--ny-navy:#061a3a;--ny-gold:#e8c98a;--ny-frost:#dce8f8;--ny-dim:#9fb3cc;
+  position:relative;z-index:31;background:linear-gradient(90deg,var(--ny-night),var(--ny-navy) 55%,var(--ny-night));
+  color:var(--ny-frost);border-bottom:1px solid rgba(232,201,138,.28);font-size:14px;line-height:1.35
+}
+.ny-strip .ny-row{display:flex;align-items:center;gap:10px 22px;min-height:48px;padding-top:7px;padding-bottom:7px;padding-right:56px;flex-wrap:wrap}
+.ny-year{display:inline-flex;align-items:baseline;font-weight:850;font-size:22px;letter-spacing:-.02em;color:var(--ny-gold);font-variant-numeric:tabular-nums;line-height:1}
+/* The last digit is a two-line window; the roll moves it from 6 to 7 once. */
+.ny-digit{display:inline-block;height:1em;overflow:hidden;vertical-align:baseline;line-height:1}
+.ny-digit span{display:block;line-height:1;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.ny-strip.ny-rolled .ny-digit span{transform:translateY(-1em)}
+.ny-msg{margin:0;font-weight:600}
+.ny-count{color:var(--ny-dim);font-variant-numeric:tabular-nums}
+.ny-link{color:var(--ny-gold);font-weight:700;text-underline-offset:3px}
+.ny-link:hover{color:#fff}
+.ny-close{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--ny-dim);font:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ny-close:hover{color:#fff;border-color:rgba(232,201,138,.35)}
+.ny-strip a:focus-visible,.ny-close:focus-visible{outline:3px solid #64b1ff;outline-offset:2px;border-radius:6px}
+@media(max-width:640px){
+  .ny-strip{font-size:13px}.ny-strip .ny-row{gap:4px 12px;padding-top:9px;padding-bottom:9px}
+  .ny-year{font-size:19px}.ny-count{flex-basis:100%}.ny-link{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ny-digit span{transition:none}}
